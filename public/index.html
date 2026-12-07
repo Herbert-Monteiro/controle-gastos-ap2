@@ -1,0 +1,131 @@
+<!doctype html>
+<!--
+  index.html — Front end (HTML). Servido pelo próprio Express (src/app.js).
+  Estrutura: três telas (acesso, usuário, admin); app.js mostra a que corresponde ao papel de quem entrou.
+  Todo script fica em app.js (a CSP do helmet bloqueia <script> inline, de propósito).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de gastos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="folha">
+    <header class="topo">
+      <h1>Controle de gastos</h1>
+      <div id="sessao" class="sessao" hidden>
+        <span id="sessao-nome"></span>
+        <button type="button" id="btn-sair" class="secundario">Sair</button>
+      </div>
+    </header>
+
+    <p id="aviso" class="aviso" hidden></p>
+
+    <main>
+      <!-- TELA 1: acesso -->
+      <section id="tela-acesso" class="duas-colunas">
+        <form id="form-login" novalidate>
+          <h2>Entrar</h2>
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" type="password" autocomplete="current-password" required>
+          <button type="submit">Entrar</button>
+        </form>
+        <form id="form-cadastro" novalidate>
+          <h2>Criar conta</h2>
+          <label for="cad-nome">Nome</label>
+          <input id="cad-nome" type="text" autocomplete="name" maxlength="80" required>
+          <label for="cad-email">E-mail</label>
+          <input id="cad-email" type="email" autocomplete="email" required>
+          <label for="cad-senha">Senha</label>
+          <input id="cad-senha" type="password" autocomplete="new-password" required aria-describedby="dica-senha">
+          <p id="dica-senha" class="dica">Mínimo de 8 caracteres, com letra e número.</p>
+          <button type="submit">Criar conta e entrar</button>
+        </form>
+      </section>
+
+      <!-- TELA 2: usuário comum -->
+      <div id="tela-usuario" hidden>
+        <div class="barra-mes">
+          <label for="filtro-mes">Mês</label>
+          <input id="filtro-mes" type="month" placeholder="AAAA-MM" pattern="\d{4}-\d{2}">
+        </div>
+
+        <section class="regiao" id="regiao-resumo">
+          <h2>Limites do mês</h2>
+          <p class="estado estado-carregando">Carregando limites…</p>
+          <p class="estado estado-vazio" hidden>Você ainda não tem categorias. Crie a primeira no formulário "Nova categoria".</p>
+          <p class="estado estado-erro" role="alert" hidden></p>
+          <div class="conteudo" hidden></div>
+        </section>
+
+        <div class="grade">
+          <section class="regiao" id="regiao-despesas">
+            <h2>Despesas do mês</h2>
+            <p class="estado estado-carregando">Carregando despesas…</p>
+            <p class="estado estado-vazio" hidden>Nenhuma despesa neste mês.</p>
+            <p class="estado estado-erro" role="alert" hidden></p>
+            <div class="conteudo rolagem" hidden></div>
+          </section>
+
+          <aside class="formularios">
+            <form id="form-despesa" novalidate>
+              <h2 id="titulo-form-despesa">Nova despesa</h2>
+              <label for="despesa-categoria">Categoria</label>
+              <select id="despesa-categoria" required></select>
+              <label for="despesa-descricao">Descrição</label>
+              <input id="despesa-descricao" type="text" maxlength="120" required>
+              <label for="despesa-valor">Valor (R$)</label>
+              <input id="despesa-valor" type="text" inputmode="decimal" placeholder="25,90" required>
+              <label for="despesa-data">Data</label>
+              <input id="despesa-data" type="date" required>
+              <div class="acoes">
+                <button type="submit" id="btn-despesa">Registrar despesa</button>
+                <button type="button" id="btn-cancelar-edicao" class="secundario" hidden>Cancelar edição</button>
+              </div>
+            </form>
+
+            <form id="form-limite" novalidate>
+              <h2>Limite do mês</h2>
+              <label for="limite-categoria">Categoria</label>
+              <select id="limite-categoria" required></select>
+              <label for="limite-valor">Limite (R$)</label>
+              <input id="limite-valor" type="text" inputmode="decimal" placeholder="200,00" required>
+              <button type="submit">Salvar limite</button>
+            </form>
+
+            <form id="form-categoria" novalidate>
+              <h2>Nova categoria</h2>
+              <label for="categoria-nome">Nome</label>
+              <input id="categoria-nome" type="text" maxlength="40" required>
+              <button type="submit">Criar categoria</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TELA 3: administrador (só totais, nunca despesas individuais) -->
+      <div id="tela-admin" hidden>
+        <section class="regiao" id="regiao-admin-estatisticas">
+          <h2>Visão geral</h2>
+          <p class="estado estado-carregando">Carregando estatísticas…</p>
+          <p class="estado estado-vazio" hidden>Ainda não há dados.</p>
+          <p class="estado estado-erro" role="alert" hidden></p>
+          <div class="conteudo rolagem" hidden></div>
+        </section>
+        <section class="regiao" id="regiao-admin-usuarios">
+          <h2>Usuários</h2>
+          <p class="estado estado-carregando">Carregando usuários…</p>
+          <p class="estado estado-vazio" hidden>Nenhum usuário cadastrado.</p>
+          <p class="estado estado-erro" role="alert" hidden></p>
+          <div class="conteudo rolagem" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
