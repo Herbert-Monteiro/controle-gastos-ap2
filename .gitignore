@@ -1,0 +1,17 @@
+# Dependências instaladas (regeneradas por `npm install`)
+node_modules/
+
+# Segredos e configuração local: NUNCA versionar (use .env.example como modelo)
+.env
+
+# Arquivo do banco SQLite (dados locais, recriados por `npm run seed`)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Lixo de sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
