@@ -5,7 +5,7 @@ node_modules/
 .env
 
 # Arquivo do banco SQLite (dados locais, recriados por `npm run seed`)
-data/
+/data/
 *.db
 *.db-shm
 *.db-wal
